@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISH TOP — Orzudagi ishni toping</title>
+  <meta name="description" content="ISH TOP — O'zbekistondagi zamonaviy ish qidirish platformasi. Vakansiyalar, kompaniyalar va karyera imkoniyatlari bir joyda.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Motion gate: animation start states apply only when JS runs and motion is allowed.
+       If the animation scripts fail to start within 4s, the gate is removed so nothing stays hidden. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('motion-ok');
+        setTimeout(function () { if (!window.__ishtopMotion) root.classList.remove('motion-ok'); }, 4000);
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13.5" rx="2.5"/><path d="M16 7V5.5A2.5 2.5 0 0 0 13.5 3h-3A2.5 2.5 0 0 0 8 5.5V7M2.5 13h19"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4.2L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16 15h2"/><path d="M6 6V5a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M9 21.5V17h6v4.5M8.5 7h.01M12 7h.01M15.5 7h.01M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m21.5 7.5-9.5 6-9.5-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21.5 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 4.2 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.6 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m21.5 2.5-7 19-4-8.5-8.5-4ZM21.5 2.5 10.5 13"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17Z"/><path d="m10 15 5-3-5-3Z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.9A8 8 0 1 1 21 12Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ HEADER 01 — ANNOUNCEMENT ============ -->
+<div class="announce" id="announce" role="region" aria-label="E'lon">
+  <div class="container announce__inner">
+    <span class="announce__pulse" aria-hidden="true"></span>
+    <p class="announce__text">
+      <strong>Yangilik:</strong> endi mos vakansiyalar haqida Telegram orqali darhol xabar olasiz.
+      <a href="#yordam" class="announce__link js-scroll">Qanday yoqiladi <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+    </p>
+    <button class="announce__close" type="button" aria-label="E'lonni yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- ============ HEADER 02 — MAIN NAVIGATION ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a href="#bosh" class="logo js-scroll" aria-label="ISH TOP bosh sahifa">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect x="5" y="11" width="22" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11V8.6A2.6 2.6 0 0 1 14.6 6h2.8A2.6 2.6 0 0 1 20 8.6V11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 17.5h22" stroke="currentColor" stroke-width="2.4"/></svg>
+      </span>
+      <span class="logo__word">ISH<b>TOP</b></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Asosiy menyu">
+      <a href="#bosh" class="js-scroll is-active" data-nav="bosh">Bosh sahifa</a>
+      <a href="#vakansiyalar" class="js-scroll" data-nav="vakansiyalar">Vakansiyalar</a>
+      <a href="#kompaniyalar" class="js-scroll" data-nav="kompaniyalar">Kompaniyalar</a>
+      <a href="#biz-haqimizda" class="js-scroll" data-nav="biz-haqimizda">Biz haqimizda</a>
+      <a href="#yordam" class="js-scroll" data-nav="yordam">Yordam</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn saved-btn" type="button" id="savedToggle" aria-label="Saqlangan vakansiyalar">
+        <svg class="ico"><use href="#i-bookmark"/></svg>
+        <span class="saved-btn__count" id="savedCount" hidden>0</span>
+      </button>
+      <button class="btn btn--ghost btn--sm js-auth" type="button" data-auth="login">Kirish</button>
+      <button class="btn btn--primary btn--sm js-auth" type="button" data-auth="register" data-magnetic>Ro'yxatdan o'tish</button>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__panel" role="dialog" aria-label="Mobil menyu">
+    <div class="mobile-menu__head">
+      <span class="logo__word">ISH<b>TOP</b></span>
+      <button class="icon-btn" type="button" id="menuClose" aria-label="Menyuni yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <nav class="mobile-menu__links" aria-label="Mobil menyu havolalari">
+      <a href="#bosh" class="js-scroll"><span>01</span>Bosh sahifa</a>
+      <a href="#vakansiyalar" class="js-scroll"><span>02</span>Vakansiyalar</a>
+      <a href="#kompaniyalar" class="js-scroll"><span>03</span>Kompaniyalar</a>
+      <a href="#biz-haqimizda" class="js-scroll"><span>04</span>Biz haqimizda</a>
+      <a href="#yordam" class="js-scroll"><span>05</span>Yordam</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <button class="btn btn--ghost js-auth" type="button" data-auth="login">Kirish</button>
+      <button class="btn btn--primary js-auth" type="button" data-auth="register">Ro'yxatdan o'tish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER 03 — SEARCH / CATEGORY NAVIGATION ============ -->
+<div class="subnav" id="subnav">
+  <div class="container subnav__inner">
+    <form class="subnav__search js-search-form" role="search" aria-label="Tezkor qidiruv" novalidate>
+      <label class="field field--q">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <span class="sr-only">Kasb yoki kalit so'z</span>
+        <input type="search" name="q" placeholder="Kasb, ko'nikma yoki kompaniya" autocomplete="off">
+      </label>
+      <label class="field field--sel">
+        <svg class="ico"><use href="#i-pin"/></svg>
+        <span class="sr-only">Hudud</span>
+        <select name="loc" data-options="locations"><option value="">Barcha hududlar</option></select>
+      </label>
+      <label class="field field--sel">
+        <svg class="ico"><use href="#i-grid"/></svg>
+        <span class="sr-only">Kategoriya</span>
+        <select name="cat" data-options="categories"><option value="">Barcha yo'nalishlar</option></select>
+      </label>
+      <button class="btn btn--primary btn--sm" type="submit">Qidirish</button>
+    </form>
+    <div class="subnav__cats" aria-label="Ommabop yo'nalishlar">
+      <span class="subnav__label">Ommabop:</span>
+      <div class="subnav__chips" id="subnavChips"></div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="bosh" data-section="bosh">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid" data-speed="0.25"></div>
+      <div class="hero__glow" data-speed="0.4"></div>
+    </div>
+
+    <div class="container hero__layout">
+      <p class="eyebrow hero__eyebrow" data-hero-fade>
+        <span class="dot"></span> Ish izlovchilar va ish beruvchilar uchun platforma
+      </p>
+
+      <h1 class="hero__title" aria-label="Orzudagi ishni toping!">
+        <span class="line"><span class="w">Orzudagi</span></span>
+        <span class="line line--2"><span class="w serif">ishni</span> <span class="w">toping!</span></span>
+      </h1>
+
+      <!-- 3D briefcase (pure CSS 3D, responds to pointer) -->
+      <div class="hero__stage" id="heroStage" aria-hidden="true">
+        <div class="orbit orbit--a"></div>
+        <div class="orbit orbit--b"><i></i></div>
+        <div class="case-wrap" id="caseWrap">
+          <div class="case" id="case3d">
+            <div class="case__handle">
+              <span class="h-layer" style="--z:-7px"></span>
+              <span class="h-layer" style="--z:0px"></span>
+              <span class="h-layer" style="--z:7px"></span>
+            </div>
+            <div class="case__face case__front">
+              <span class="case__seam"></span>
+              <span class="case__latch case__latch--l"></span>
+              <span class="case__latch case__latch--r"></span>
+              <span class="case__badge">IT</span>
+              <span class="case__strap case__strap--l"></span>
+              <span class="case__strap case__strap--r"></span>
+            </div>
+            <div class="case__face case__back"><span class="case__seam"></span></div>
+            <div class="case__face case__left"><span class="case__seam"></span></div>
+            <div class="case__face case__right"><span class="case__seam"></span></div>
+            <div class="case__face case__top"></div>
+            <div class="case__face case__bottom"></div>
+          </div>
+        </div>
+        <div class="case-floor"></div>
+
+        <div class="stage-chip stage-chip--a" data-depth="1.4">
+          <span class="stage-chip__logo" style="--c:#2f6bff">RS</span>
+          <span><b>UI/UX Designer</b><small>Registon Studio · Masofaviy</small></span>
+        </div>
+        <div class="stage-chip stage-chip--b" data-depth="-1.1">
+          <span class="stage-chip__ok"><svg class="ico"><use href="#i-check"/></svg></span>
+          <span><b>Ariza ko'rib chiqildi</b><small>Suhbatga taklif qilindingiz</small></span>
+        </div>
+      </div>
+
+      <div class="hero__lead" data-hero-fade>
+        <p>Ish izlashni osonlashtiring. Sizga mos imkoniyatlarni toping va karyerangizni yangi bosqichga olib chiqing.</p>
+        <div class="hero__ctas">
+          <a href="#vakansiyalar" class="btn btn--primary btn--lg js-scroll" data-magnetic>
+            Vakansiyalarni ko'rish <svg class="ico"><use href="#i-arrow-r"/></svg>
+          </a>
+          <a href="#ish-beruvchilar" class="btn btn--line btn--lg js-scroll" data-magnetic>Ish beruvchilarga</a>
+        </div>
+      </div>
+
+      <form class="hero-search js-search-form" role="search" aria-label="Vakansiya qidirish" novalidate data-hero-fade>
+        <div class="hero-search__fields">
+          <label class="hs-field hs-field--q">
+            <span class="hs-field__label">Lavozim</span>
+            <span class="hs-field__control">
+              <svg class="ico"><use href="#i-search"/></svg>
+              <input type="search" name="q" placeholder="Masalan, Frontend Developer" autocomplete="off">
+            </span>
+          </label>
+          <label class="hs-field">
+            <span class="hs-field__label">Hudud</span>
+            <span class="hs-field__control">
+              <svg class="ico"><use href="#i-pin"/></svg>
+              <select name="loc" data-options="locations"><option value="">Barcha hududlar</option></select>
+            </span>
+          </label>
+          <label class="hs-field">
+            <span class="hs-field__label">Yo'nalish</span>
+            <span class="hs-field__control">
+              <svg class="ico"><use href="#i-grid"/></svg>
+              <select name="cat" data-options="categories"><option value="">Barcha yo'nalishlar</option></select>
+            </span>
+          </label>
+          <button type="submit" class="btn btn--primary hero-search__btn" data-magnetic>
+            <svg class="ico"><use href="#i-search"/></svg><span>Ish topish</span>
+          </button>
+        </div>
+        <div class="hero-search__tags">
+          <span>Ko'p qidiriladi:</span>
+          <button type="button" class="tag js-tag" data-q="Frontend">Frontend</button>
+          <button type="button" class="tag js-tag" data-q="Dizayner">Dizayner</button>
+          <button type="button" class="tag js-tag" data-q="Marketing">Marketing</button>
+          <button type="button" class="tag js-tag" data-q="Hisobchi">Hisobchi</button>
+          <button type="button" class="tag js-tag" data-type="Masofaviy">Masofaviy</button>
+        </div>
+      </form>
+
+      <ul class="hero__facts" data-hero-fade>
+        <li><b>50K+</b><span>faol vakansiya</span></li>
+        <li><b>20K+</b><span>kompaniya</span></li>
+        <li><b>5M+</b><span>ish izlovchi</span></li>
+      </ul>
+
+      <a href="#statistika" class="hero__scroll js-scroll" aria-label="Pastga aylantirish">
+        <span class="hero__scroll-line"></span>
+        <span>Pastga</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ STATISTICS ============ -->
+  <section class="stats section" id="statistika" aria-labelledby="statsTitle">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">01</span> Raqamlarda</p>
+          <h2 id="statsTitle" class="sec-title" data-split>Platforma har kuni o'sib bormoqda</h2>
+        </div>
+        <p class="sec-text" data-reveal>Minglab kompaniyalar ISH TOP orqali xodim izlaydi, millionlab foydalanuvchilar esa o'ziga mos ishni shu yerda topadi.</p>
+      </div>
+
+      <div class="stats__grid">
+        <article class="stat stat--hero" data-reveal>
+          <p class="stat__label">Faol vakansiyalar</p>
+          <p class="stat__value"><span class="js-count" data-count="50">0</span><em>K+</em></p>
+          <p class="stat__desc">Har bir e'lon joylanishdan oldin moderatsiyadan o'tadi.</p>
+          <svg class="stat__spark" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="sparkFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".35"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></defs>
+            <path class="spark-area" d="M0 96 L40 88 L80 90 L120 74 L160 78 L200 60 L240 64 L280 44 L320 48 L360 26 L400 18 L400 110 L0 110Z" fill="url(#sparkFill)"/>
+            <path class="spark-line" d="M0 96 L40 88 L80 90 L120 74 L160 78 L200 60 L240 64 L280 44 L320 48 L360 26 L400 18" fill="none" stroke="#4d8dff" stroke-width="2.5"/>
+          </svg>
+        </article>
+        <article class="stat" data-reveal>
+          <p class="stat__label">Ish izlovchilar</p>
+          <p class="stat__value"><span class="js-count" data-count="5">0</span><em>M+</em></p>
+          <p class="stat__desc">Rezyume va profil bilan ro'yxatdan o'tgan foydalanuvchilar.</p>
+        </article>
+        <article class="stat" data-reveal>
+          <p class="stat__label">Kompaniyalar</p>
+          <p class="stat__value"><span class="js-count" data-count="20">0</span><em>K+</em></p>
+          <p class="stat__desc">Kichik startaplardan yirik korxonalargacha.</p>
+        </article>
+        <article class="stat stat--ring" data-reveal>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__track"/><circle cx="60" cy="60" r="52" class="ring__bar" id="ringBar"/></svg>
+          </div>
+          <div>
+            <p class="stat__label">Mamnunlik</p>
+            <p class="stat__value"><span class="js-count" data-count="98">0</span><em>%</em></p>
+            <p class="stat__desc">Foydalanuvchilar platformani tavsiya qiladi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED JOBS ============ -->
+  <section class="jobs section" id="vakansiyalar" data-section="vakansiyalar" aria-labelledby="jobsTitle">
+    <div class="container">
+      <div class="sec-head jobs__head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">02</span> Vakansiyalar</p>
+          <h2 id="jobsTitle" class="sec-title" data-split>Tanlangan vakansiyalar</h2>
+        </div>
+        <div class="jobs__meta" data-reveal>
+          <p id="jobsMeta" aria-live="polite">—</p>
+          <div class="active-query" id="activeQuery" hidden></div>
+        </div>
+      </div>
+
+      <div class="filters" id="jobFilters" role="toolbar" aria-label="Kategoriya bo'yicha saralash" data-reveal></div>
+
+      <div class="jobs__grid" id="jobsGrid"></div>
+
+      <div class="jobs__empty" id="jobsEmpty" hidden>
+        <svg class="ico"><use href="#i-search"/></svg>
+        <h3>Hech narsa topilmadi</h3>
+        <p>Boshqa kalit so'z yoki hududni sinab ko'ring.</p>
+        <button type="button" class="btn btn--line btn--sm js-reset">Filtrlarni tozalash</button>
+      </div>
+
+      <div class="jobs__more">
+        <button type="button" class="btn btn--line" id="jobsMore">Yana vakansiyalar <svg class="ico"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPANIES ============ -->
+  <section class="companies section" id="kompaniyalar" data-section="kompaniyalar" aria-labelledby="compTitle">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__row" id="marqueeRow"></div>
+    </div>
+    <div class="container">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">03</span> Kompaniyalar</p>
+          <h2 id="compTitle" class="sec-title" data-split>Hozir xodim izlayotgan kompaniyalar</h2>
+        </div>
+        <div class="carousel-ctrl" data-reveal>
+          <button type="button" class="round-btn" id="compPrev" aria-label="Oldingi kompaniyalar"><svg class="ico"><use href="#i-arrow-l"/></svg></button>
+          <button type="button" class="round-btn" id="compNext" aria-label="Keyingi kompaniyalar"><svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="carousel" id="compCarousel" tabindex="0" aria-label="Kompaniyalar ro'yxati">
+      <div class="carousel__track" id="compTrack"></div>
+    </div>
+    <div class="container">
+      <div class="carousel-progress" aria-hidden="true"><span id="compProgress"></span></div>
+      <p class="fineprint">Ko'rsatilgan kompaniyalar namunaviy ma'lumot. Haqiqiy hamkorlar ro'yxati backend orqali yuklanadi.</p>
+    </div>
+  </section>
+
+  <!-- ============ EMPLOYERS ============ -->
+  <section class="employers section" id="ish-beruvchilar" aria-labelledby="empTitle">
+    <div class="container">
+      <div class="employers__card">
+        <div class="employers__copy">
+          <p class="eyebrow" data-reveal><span class="num">04</span> Ish beruvchilar uchun</p>
+          <h2 id="empTitle" class="sec-title" data-split>Jamoangiz uchun eng yaxshi mutaxassislarni toping.</h2>
+          <p class="sec-text" data-reveal>Vakansiyani bir necha daqiqada joylang, mos nomzodlarni saralang va barcha arizalarni bitta paneldan boshqaring.</p>
+          <ul class="checklist" data-reveal>
+            <li><svg class="ico"><use href="#i-check"/></svg>Nomzodlar ko'nikmasi bo'yicha avtomatik saralanadi</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Suhbat bosqichlarini kuzatib boring</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Kompaniya sahifasi orqali brendingizni ko'rsating</li>
+          </ul>
+          <div class="employers__ctas" data-reveal>
+            <button type="button" class="btn btn--primary btn--lg js-auth" data-auth="register" data-role="employer" data-magnetic>Vakansiya joylash <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+            <a href="#qanday" class="btn btn--line btn--lg js-scroll">Qanday ishlaydi</a>
+          </div>
+        </div>
+
+        <div class="employers__visual" id="empVisual" aria-hidden="true">
+          <div class="dash" data-depth="0.6">
+            <div class="dash__top">
+              <span class="dash__dots"><i></i><i></i><i></i></span>
+              <span class="dash__title">Nomzodlar oqimi · Frontend Developer</span>
+            </div>
+            <div class="dash__cols">
+              <div class="dash__col">
+                <p class="dash__col-head">Yangi <b>24</b></p>
+                <div class="cand"><span class="av" style="--c:#2f6bff">DA</span><span><b>Dilshod A.</b><small>React · 4 yil</small></span><em>94%</em></div>
+                <div class="cand"><span class="av" style="--c:#7a5cff">SM</span><span><b>Sevara M.</b><small>Vue · 3 yil</small></span><em>88%</em></div>
+                <div class="cand cand--dim"><span class="av" style="--c:#13a07b">JT</span><span><b>Jasur T.</b><small>JS · 2 yil</small></span><em>79%</em></div>
+              </div>
+              <div class="dash__col">
+                <p class="dash__col-head">Suhbat <b>8</b></p>
+                <div class="cand cand--hl"><span class="av" style="--c:#e0832f">NK</span><span><b>Nilufar K.</b><small>Ertaga, 11:00</small></span><em>91%</em></div>
+                <div class="cand"><span class="av" style="--c:#d14b7a">OR</span><span><b>Otabek R.</b><small>Juma, 15:30</small></span><em>86%</em></div>
+              </div>
+              <div class="dash__col">
+                <p class="dash__col-head">Taklif <b>2</b></p>
+                <div class="cand"><span class="av" style="--c:#2f6bff">AB</span><span><b>Aziza B.</b><small>Taklif yuborildi</small></span><em>97%</em></div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-chip dash-chip--a" data-depth="1.6">
+            <svg class="ico"><use href="#i-bell"/></svg>
+            <span><b>+6 yangi ariza</b><small>so'nggi 1 soatda</small></span>
+          </div>
+          <div class="dash-chip dash-chip--b" data-depth="-1.2">
+            <span class="meter"><i style="--v:.82"></i></span>
+            <span><b>82%</b><small>moslik o'rtacha</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how section" id="qanday" aria-labelledby="howTitle">
+    <div class="container how__layout">
+      <div class="how__aside">
+        <p class="eyebrow" data-reveal><span class="num">05</span> Qanday ishlaydi</p>
+        <h2 id="howTitle" class="sec-title" data-split>Ishga to'rt qadamda</h2>
+        <p class="sec-text" data-reveal>Ro'yxatdan o'tishdan birinchi ish kunigacha — butun yo'l bitta platformada.</p>
+        <p class="how__big" aria-hidden="true"><span id="howBig">01</span><small>/04</small></p>
+      </div>
+
+      <ol class="timeline" id="timeline">
+        <li class="timeline__rail" aria-hidden="true"><span class="timeline__fill" id="timelineFill"></span></li>
+        <li class="step" data-step="01">
+          <span class="step__node" aria-hidden="true"></span>
+          <p class="step__num">01</p>
+          <div class="step__body">
+            <h3>Ro'yxatdan o'ting</h3>
+            <p>Telefon raqamingiz bilan bir daqiqada profil oching va asosiy ko'nikmalaringizni kiriting.</p>
+            <span class="step__meta"><svg class="ico"><use href="#i-user"/></svg> ~1 daqiqa</span>
+          </div>
+        </li>
+        <li class="step" data-step="02">
+          <span class="step__node" aria-hidden="true"></span>
+          <p class="step__num">02</p>
+          <div class="step__body">
+            <h3>O'zingizga mos vakansiyani toping</h3>
+            <p>Kasb, hudud, maosh va ish turi bo'yicha saralang. Moslik foizi qaysi e'lon sizga yaqinligini ko'rsatadi.</p>
+            <span class="step__meta"><svg class="ico"><use href="#i-target"/></svg> Aqlli saralash</span>
+          </div>
+        </li>
+        <li class="step" data-step="03">
+          <span class="step__node" aria-hidden="true"></span>
+          <p class="step__num">03</p>
+          <div class="step__body">
+            <h3>Ariza yuboring</h3>
+            <p>Bir bosishda rezyumeingizni yuboring va ariza holatini real vaqtda kuzating.</p>
+            <span class="step__meta"><svg class="ico"><use href="#i-send"/></svg> Bir bosishda</span>
+          </div>
+        </li>
+        <li class="step" data-step="04">
+          <span class="step__node" aria-hidden="true"></span>
+          <p class="step__num">04</p>
+          <div class="step__body">
+            <h3>Yangi ish faoliyatingizni boshlang</h3>
+            <p>Suhbatdan o'ting, taklifni qabul qiling va karyerangizda yangi sahifani oching.</p>
+            <span class="step__meta"><svg class="ico"><use href="#i-case"/></svg> Yangi bosqich</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WHY ISH TOP ============ -->
+  <section class="why section" id="biz-haqimizda" data-section="biz-haqimizda" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow" data-reveal><span class="num">06</span> Nega ISH TOP?</p>
+        <h2 id="whyTitle" class="sec-title" data-split>Ish izlash shaffof va tez bo'lishi kerak</h2>
+      </div>
+
+      <div class="bento">
+        <article class="bento__item bento__item--a" data-reveal>
+          <div class="bento__icon"><svg class="ico"><use href="#i-shield"/></svg></div>
+          <h3>Tekshirilgan ish beruvchilar</h3>
+          <p>Har bir kompaniya hujjatlari tekshiriladi. Shubhali e'lonlar e'lon qilinmasdan oldin to'xtatiladi.</p>
+          <div class="verify" aria-hidden="true">
+            <div class="verify__row"><span class="verify__logo" style="--c:#2f6bff">NT</span><span>Nurli Tech</span><em><svg class="ico"><use href="#i-check"/></svg>Tasdiqlangan</em></div>
+            <div class="verify__row"><span class="verify__logo" style="--c:#13a07b">ZA</span><span>Zarafshon Agro</span><em><svg class="ico"><use href="#i-check"/></svg>Tasdiqlangan</em></div>
+            <div class="verify__row verify__row--wait"><span class="verify__logo" style="--c:#5d6880">??</span><span>Yangi kompaniya</span><em>Tekshirilmoqda</em></div>
+          </div>
+        </article>
+        <article class="bento__item bento__item--b" data-reveal>
+          <div class="bento__icon"><svg class="ico"><use href="#i-target"/></svg></div>
+          <h3>Aqlli moslashtirish</h3>
+          <p>Profilingizga qarab vakansiyalar moslik foizi bilan ko'rsatiladi.</p>
+          <div class="match" aria-hidden="true"><span class="match__bar"><i></i></span><b>92%</b></div>
+        </article>
+        <article class="bento__item bento__item--c" data-reveal>
+          <div class="bento__icon"><svg class="ico"><use href="#i-zap"/></svg></div>
+          <h3>Bir bosishda ariza</h3>
+          <p>Rezyumeni qayta-qayta yuklash shart emas.</p>
+        </article>
+        <article class="bento__item bento__item--d" data-reveal>
+          <div class="bento__icon"><svg class="ico"><use href="#i-bell"/></svg></div>
+          <h3>Tezkor bildirishnomalar</h3>
+          <p>Yangi mos vakansiya yoki ariza holati o'zgarsa, darhol xabar olasiz.</p>
+        </article>
+        <article class="bento__item bento__item--e" data-reveal>
+          <p class="bento__big">0 <small>so'm</small></p>
+          <h3>Ish izlovchilar uchun bepul</h3>
+          <p>Qidiruv, ariza va bildirishnomalar — hammasi bepul.</p>
+        </article>
+        <article class="bento__item bento__item--f" data-reveal>
+          <div class="bento__icon"><svg class="ico"><use href="#i-lock"/></svg></div>
+          <h3>Ma'lumotlaringiz himoyada</h3>
+          <p>Kontaktlaringizni faqat siz ariza yuborgan kompaniya ko'radi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POPULAR CATEGORIES ============ -->
+  <section class="cats section" id="yonalishlar" aria-labelledby="catsTitle">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">07</span> Yo'nalishlar</p>
+          <h2 id="catsTitle" class="sec-title" data-split>Ommabop kasb yo'nalishlari</h2>
+        </div>
+        <p class="sec-text" data-reveal>Yo'nalishni tanlang — vakansiyalar ro'yxati shu yo'nalish bo'yicha saralanadi.</p>
+      </div>
+      <ul class="cat-list" id="catList"></ul>
+    </div>
+    <div class="cat-preview" id="catPreview" aria-hidden="true">
+      <span class="cat-preview__icon"><svg class="ico"><use href="#i-case"/></svg></span>
+      <span class="cat-preview__text">Ko'rish</span>
+    </div>
+  </section>
+
+  <!-- ============ CAREER OPPORTUNITIES (pinned horizontal) ============ -->
+  <section class="careers" id="imkoniyatlar" aria-labelledby="careersTitle">
+    <div class="careers__pin" id="careersPin">
+      <div class="container careers__head">
+        <p class="eyebrow" data-reveal><span class="num">08</span> Karyera imkoniyatlari</p>
+        <h2 id="careersTitle" class="sec-title" data-split>Har bir bosqich uchun o'z yo'li</h2>
+      </div>
+      <div class="careers__track" id="careersTrack">
+        <article class="opp" style="--accent:#2f6bff">
+          <p class="opp__idx">01</p>
+          <h3>Stajirovka</h3>
+          <p>Talabalar va bitiruvchilar uchun amaliyot dasturlari. Tajriba orttiring va jamoaga qo'shiling.</p>
+          <ul><li>Mentor bilan ishlash</li><li>Moslashuvchan jadval</li></ul>
+          <button type="button" class="btn btn--line btn--sm js-type" data-type="Stajirovka">Stajirovkalarni ko'rish <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+          <span class="opp__glyph" aria-hidden="true"><svg class="ico"><use href="#i-user"/></svg></span>
+        </article>
+        <article class="opp" style="--accent:#4d8dff">
+          <p class="opp__idx">02</p>
+          <h3>Masofaviy ish</h3>
+          <p>Istalgan shahardan turib O'zbekiston va xorijiy kompaniyalarda ishlang.</p>
+          <ul><li>Uydan ishlash</li><li>Vaqtni tejash</li></ul>
+          <button type="button" class="btn btn--line btn--sm js-type" data-type="Masofaviy">Masofaviy ishlar <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+          <span class="opp__glyph" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span>
+        </article>
+        <article class="opp" style="--accent:#7aa8ff">
+          <p class="opp__idx">03</p>
+          <h3>Gibrid format</h3>
+          <p>Ofis va uy o'rtasida muvozanat. Jamoa bilan uchrashuvlar va erkin kunlar.</p>
+          <ul><li>Haftada 2–3 kun ofisda</li><li>Qulay muvozanat</li></ul>
+          <button type="button" class="btn btn--line btn--sm js-type" data-type="Gibrid">Gibrid ishlar <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+          <span class="opp__glyph" aria-hidden="true"><svg class="ico"><use href="#i-building"/></svg></span>
+        </article>
+        <article class="opp" style="--accent:#9cc3ff">
+          <p class="opp__idx">04</p>
+          <h3>Yarim stavka</h3>
+          <p>O'qish yoki asosiy ish bilan birga qo'shimcha daromad manbai.</p>
+          <ul><li>Kuniga 4–6 soat</li><li>Qo'shimcha daromad</li></ul>
+          <button type="button" class="btn btn--line btn--sm js-type" data-type="Yarim stavka">Yarim stavka ishlar <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+          <span class="opp__glyph" aria-hidden="true"><svg class="ico"><use href="#i-clock"/></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <!-- NOTE: placeholder testimonials for layout. Replace with real, consented user reviews before launch. -->
+  <section class="testi section" id="fikrlar" aria-labelledby="testiTitle">
+    <div class="container testi__layout">
+      <div class="testi__aside">
+        <p class="eyebrow" data-reveal><span class="num">09</span> Fikrlar</p>
+        <h2 id="testiTitle" class="sec-title" data-split>Foydalanuvchilar nima deydi</h2>
+        <div class="testi__people" id="testiPeople" role="tablist" aria-label="Fikr mualliflari" data-reveal></div>
+      </div>
+      <figure class="testi__stage" data-reveal>
+        <span class="testi__mark" aria-hidden="true">“</span>
+        <blockquote class="testi__quote" id="testiQuote" aria-live="polite"></blockquote>
+        <figcaption class="testi__cap" id="testiCap"></figcaption>
+        <div class="testi__nav">
+          <button type="button" class="round-btn" id="testiPrev" aria-label="Oldingi fikr"><svg class="ico"><use href="#i-arrow-l"/></svg></button>
+          <span class="testi__count" id="testiCount">01 / 03</span>
+          <button type="button" class="round-btn" id="testiNext" aria-label="Keyingi fikr"><svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq section" id="yordam" data-section="yordam" aria-labelledby="faqTitle">
+    <div class="container faq__layout">
+      <div class="faq__aside">
+        <p class="eyebrow" data-reveal><span class="num">10</span> Yordam</p>
+        <h2 id="faqTitle" class="sec-title" data-split>Ko'p beriladigan savollar</h2>
+        <div class="help-card" data-reveal>
+          <svg class="ico"><use href="#i-chat"/></svg>
+          <h3>Javob topmadingizmi?</h3>
+          <p>Qo'llab-quvvatlash jamoamiz ish kunlari 9:00–18:00 da javob beradi.</p>
+          <a href="#aloqa" class="link-arrow js-scroll">Biz bilan bog'lanish <svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+      </div>
+
+      <div class="accordion" id="faqAccordion">
+        <div class="acc" data-reveal>
+          <button class="acc__head" type="button" aria-expanded="true" aria-controls="faq1" id="faq1h">
+            <span>ISH TOP ish izlovchilar uchun pullikmi?</span><span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" id="faq1" role="region" aria-labelledby="faq1h">
+            <p>Yo'q. Vakansiyalarni qidirish, ariza yuborish va bildirishnomalar ish izlovchilar uchun butunlay bepul.</p>
+          </div>
+        </div>
+        <div class="acc" data-reveal>
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="faq2" id="faq2h">
+            <span>Telegram bildirishnomalarini qanday yoqaman?</span><span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" id="faq2" role="region" aria-labelledby="faq2h" hidden>
+            <p>Profil sozlamalarida «Bildirishnomalar» bo'limini oching va Telegram hisobingizni ulang. Shundan so'ng mos vakansiyalar haqida darhol xabar olasiz.</p>
+          </div>
+        </div>
+        <div class="acc" data-reveal>
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="faq3" id="faq3h">
+            <span>Rezyumesiz ariza yuborsam bo'ladimi?</span><span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" id="faq3" role="region" aria-labelledby="faq3h" hidden>
+            <p>Ha. Profilingizdagi ma'lumotlar asosida avtomatik rezyume tuziladi. Xohlasangiz, o'zingizning PDF faylingizni ham biriktirishingiz mumkin.</p>
+          </div>
+        </div>
+        <div class="acc" data-reveal>
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="faq4" id="faq4h">
+            <span>Kompaniya sifatida vakansiyani qanday joylayman?</span><span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" id="faq4" role="region" aria-labelledby="faq4h" hidden>
+            <p>«Ish beruvchi» sifatida ro'yxatdan o'ting, kompaniya ma'lumotlarini kiriting va tasdiqlashdan so'ng vakansiyalarni joylashingiz mumkin.</p>
+          </div>
+        </div>
+        <div class="acc" data-reveal>
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="faq5" id="faq5h">
+            <span>Kompaniyalar qanday tekshiriladi?</span><span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" id="faq5" role="region" aria-labelledby="faq5h" hidden>
+            <p>Moderatorlar kompaniya ro'yxatdan o'tganini va kontakt ma'lumotlarini tekshiradi. Tasdiqlangan kompaniyalar maxsus belgi bilan ko'rsatiladi.</p>
+          </div>
+        </div>
+        <div class="acc" data-reveal>
+          <button class="acc__head" type="button" aria-expanded="false" aria-controls="faq6" id="faq6h">
+            <span>Shaxsiy ma'lumotlarimni kim ko'radi?</span><span class="acc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc__body" id="faq6" role="region" aria-labelledby="faq6h" hidden>
+            <p>Telefon va elektron pochtangizni faqat siz ariza yuborgan kompaniyalar ko'radi. Profilni istalgan vaqtda yashirishingiz mumkin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="cta__bg" aria-hidden="true"><div class="cta__grid" data-speed="0.2"></div></div>
+    <div class="container cta__inner">
+      <p class="eyebrow" data-reveal><span class="dot"></span> Boshlash uchun bir daqiqa kifoya</p>
+      <h2 id="ctaTitle" class="cta__title" data-split>Keyingi qadam — <span class="serif">sizniki.</span></h2>
+      <p class="sec-text" data-reveal>Profil oching va bugunoq sizga mos vakansiyalarni ko'ring.</p>
+      <div class="cta__btns" data-reveal>
+        <button type="button" class="btn btn--primary btn--xl js-auth" data-auth="register" data-magnetic>Ro'yxatdan o'tish <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        <a href="#vakansiyalar" class="btn btn--line btn--xl js-scroll" data-magnetic>Vakansiyalarni ko'rish</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="aloqa">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#bosh" class="logo js-scroll" aria-label="ISH TOP">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="5" y="11" width="22" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11V8.6A2.6 2.6 0 0 1 14.6 6h2.8A2.6 2.6 0 0 1 20 8.6V11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 17.5h22" stroke="currentColor" stroke-width="2.4"/></svg>
+          </span>
+          <span class="logo__word">ISH<b>TOP</b></span>
+        </a>
+        <p>ISH TOP — ish izlovchilar va ish beruvchilarni bog'laydigan zamonaviy platforma. Orzudagi ishingiz shu yerdan boshlanadi.</p>
+        <div class="socials">
+          <a href="#" class="social js-placeholder" aria-label="Telegram"><svg class="ico"><use href="#i-send"/></svg></a>
+          <a href="#" class="social js-placeholder" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+          <a href="#" class="social js-placeholder" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a>
+          <a href="#" class="social js-placeholder" aria-label="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a>
+          <a href="#" class="social js-placeholder" aria-label="Facebook"><svg class="ico"><use href="#i-facebook"/></svg></a>
+        </div>
+      </div>
+
+      <form class="newsletter" id="newsletter" novalidate>
+        <h3>Haftalik eng yaxshi vakansiyalar</h3>
+        <p>Har dushanba pochtangizga saralangan vakansiyalar. Spam yo'q.</p>
+        <div class="newsletter__row">
+          <label class="sr-only" for="nlEmail">Elektron pochta</label>
+          <input type="email" id="nlEmail" name="email" placeholder="email@manzil.uz" autocomplete="email" required>
+          <button type="submit" class="btn btn--primary">Obuna bo'lish</button>
+        </div>
+        <p class="newsletter__msg" id="nlMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="footer__cols">
+      <nav aria-label="Platforma">
+        <h4>Platforma</h4>
+        <a href="#bosh" class="js-scroll">Bosh sahifa</a>
+        <a href="#vakansiyalar" class="js-scroll">Vakansiyalar</a>
+        <a href="#kompaniyalar" class="js-scroll">Kompaniyalar</a>
+        <a href="#biz-haqimizda" class="js-scroll">Biz haqimizda</a>
+        <a href="#yordam" class="js-scroll">Yordam</a>
+      </nav>
+      <nav aria-label="Ish izlovchilar">
+        <h4>Ish izlovchilarga</h4>
+        <a href="#vakansiyalar" class="js-scroll">Vakansiya qidirish</a>
+        <a href="#" class="js-auth" data-auth="register">Rezyume joylash</a>
+        <a href="#" class="js-saved-link">Saqlangan vakansiyalar</a>
+        <a href="#imkoniyatlar" class="js-scroll">Karyera imkoniyatlari</a>
+      </nav>
+      <nav aria-label="Ish beruvchilar">
+        <h4>Ish beruvchilarga</h4>
+        <a href="#" class="js-auth" data-auth="register" data-role="employer">Vakansiya joylash</a>
+        <a href="#ish-beruvchilar" class="js-scroll">Nomzodlarni boshqarish</a>
+        <a href="#kompaniyalar" class="js-scroll">Kompaniya sahifasi</a>
+        <a href="#qanday" class="js-scroll">Qanday ishlaydi</a>
+      </nav>
+      <div>
+        <h4>Aloqa</h4>
+        <!-- Placeholder contacts: replace with real company details -->
+        <a href="tel:+998000000000"><svg class="ico"><use href="#i-phone"/></svg>+998 (00) 000-00-00</a>
+        <a href="mailto:info@example.uz"><svg class="ico"><use href="#i-mail"/></svg>info@example.uz</a>
+        <span class="footer__addr"><svg class="ico"><use href="#i-pin"/></svg>Toshkent sh., manzil kiritiladi</span>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> ISH TOP. Barcha huquqlar himoyalangan.</p>
+      <div class="footer__legal">
+        <button type="button" class="link-btn js-legal" data-legal="privacy">Maxfiylik siyosati</button>
+        <button type="button" class="link-btn js-legal" data-legal="terms">Foydalanish shartlari</button>
+        <a href="#bosh" class="link-btn js-scroll">Yuqoriga ↑</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer__word" aria-hidden="true">ISH<span>TOP</span></p>
+</footer>
+
+<!-- ============ JOB DETAILS MODAL ============ -->
+<div class="modal" id="jobModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel modal__panel--side" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div id="jobModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel modal__panel--center" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" role="tab" class="auth-tab" data-tab="login">Kirish</button>
+      <button type="button" role="tab" class="auth-tab" data-tab="register">Ro'yxatdan o'tish</button>
+    </div>
+    <h2 id="authTitle" class="auth-title">Xush kelibsiz</h2>
+    <form class="auth-form" id="authForm" novalidate>
+      <div class="role-switch" data-only="register">
+        <label><input type="radio" name="role" value="seeker" checked><span><svg class="ico"><use href="#i-user"/></svg>Ish izlovchi</span></label>
+        <label><input type="radio" name="role" value="employer"><span><svg class="ico"><use href="#i-building"/></svg>Ish beruvchi</span></label>
+      </div>
+      <label class="form-field" data-only="register">
+        <span>Ism</span>
+        <input type="text" name="name" autocomplete="name" placeholder="Ismingiz">
+        <small class="form-err"></small>
+      </label>
+      <label class="form-field">
+        <span>Telefon raqam</span>
+        <input type="tel" name="phone" autocomplete="tel" placeholder="+998 90 123 45 67">
+        <small class="form-err"></small>
+      </label>
+      <label class="form-field">
+        <span>Parol</span>
+        <input type="password" name="password" autocomplete="current-password" placeholder="Kamida 8 ta belgi">
+        <small class="form-err"></small>
+      </label>
+      <button type="submit" class="btn btn--primary btn--block">Davom etish</button>
+      <p class="auth-note">Davom etish orqali <button type="button" class="link-btn js-legal" data-legal="terms">Foydalanish shartlari</button>ga rozilik bildirasiz.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ LEGAL MODAL ============ -->
+<div class="modal" id="legalModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel modal__panel--center" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    <h2 id="legalTitle" class="auth-title"></h2>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============ SCRIPTS ============ -->
+<!-- Libraries are vendored locally (jQuery 3.7.1, GSAP 3.15.1) so the page works offline -->
+<script src="vendor/jquery.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>
