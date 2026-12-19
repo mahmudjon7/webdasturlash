@@ -76,7 +76,7 @@ window.ISHTOP_DATA = (function () {
     { id: 'j16', title: 'Call-markaz operatori', company: 'tolqin', cat: 'sotuv', loc: 'Andijon', type: 'Yarim stavka', salary: '4–5 mln', level: 'Tajriba shart emas', posted: '1 hafta oldin', variant: 'std',
       desc: "Kiruvchi qo'ng'iroqlarga javob berish va buyurtmalarni rasmiylashtirish.", skills: ['Muloqot', 'CRM', 'Rus tili'], keys: 'operator call markaz sotuv mijoz' },
     { id: 'j17', title: 'Data Analyst', company: 'orol', cat: 'it', loc: 'Nukus', type: 'Masofaviy', salary: '12–17 mln', level: '2+ yil', posted: '1 hafta oldin', variant: 'std',
-      desc: "Ishlab chiqarish ma'lumotlarini tahlil qilish va boshqaruv panellarini yaratib borish.", skills: ['Python', 'SQL', 'Power BI'], keys: 'data analyst tahlilchi analitik' }
+      desc: "Ishlab chiqarish ma'lumotlarini tahlil qilish va boshqaruv panellarini yuritib borish.", skills: ['Python', 'SQL', 'Power BI'], keys: 'data analyst tahlilchi analitik' }
   ];
 
   /* Generic responsibilities / requirements per category (shown in the details drawer). */

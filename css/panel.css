@@ -1,0 +1,162 @@
+/* =====================================================================
+   ISH TOP — server sahifalari (ariza formasi va admin panel) uslubi.
+   Ranglar va shriftlar asosiy saytdagi (style.css) bilan bir xil.
+   ===================================================================== */
+:root {
+  --bg: #05070d;
+  --surface: #0d121d;
+  --surface-2: #121929;
+  --line: rgba(150, 175, 220, .12);
+  --line-2: rgba(150, 175, 220, .22);
+  --text: #eef2fa;
+  --text-2: #c3cbdb;
+  --muted: #8691a8;
+  --blue: #2f6bff;
+  --blue-2: #4d8dff;
+  --blue-soft: rgba(47, 107, 255, .14);
+  --ok: #2ec58f;
+  --err: #ff6b6b;
+  --warn: #f2b84b;
+  --f-display: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(47, 107, 255, .14), transparent 60%), var(--bg);
+  color: var(--text);
+  font: 15px/1.6 var(--f-body);
+}
+a { color: var(--blue-2); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+
+.wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
+.wrap--narrow { width: min(720px, 100% - 32px); }
+
+/* ---------- Top bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(5, 7, 13, .82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bar__in { display: flex; align-items: center; gap: 24px; height: 64px; }
+.logo { font: 800 20px var(--f-display); color: var(--text); text-decoration: none; letter-spacing: -.02em; }
+.logo b { color: var(--blue-2); }
+.nav { display: flex; gap: 4px; flex: 1; }
+.nav a {
+  color: var(--text-2); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px;
+}
+.nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.nav a.is-active { background: var(--blue-soft); color: #fff; }
+.bar__user { color: var(--muted); font-size: 14px; display: flex; gap: 12px; align-items: center; }
+
+main { padding: 36px 0 64px; }
+
+/* ---------- Cards / boxes ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.card + .card { margin-top: 20px; }
+.muted { color: var(--muted); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.head h1 { margin: 0; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; text-decoration: none; color: inherit; }
+.stat:hover { border-color: var(--line-2); }
+.stat small { color: var(--muted); font-weight: 600; }
+.stat b { display: block; font: 700 34px var(--f-display); margin-top: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent;
+  font: 700 14px var(--f-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, .04); color: var(--text); border-color: var(--line-2);
+}
+.btn:hover { border-color: var(--blue-2); background: var(--blue-soft); }
+.btn--primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--primary:hover { background: #3b75ff; }
+.btn--danger { color: var(--err); border-color: rgba(255, 107, 107, .35); background: transparent; }
+.btn--danger:hover { background: rgba(255, 107, 107, .12); border-color: var(--err); }
+.btn--sm { height: 34px; padding: 0 14px; font-size: 13px; }
+.btn--lg { height: 54px; padding: 0 28px; font-size: 16px; }
+.btn--block { width: 100%; }
+.inline { display: inline; margin: 0; }
+
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 700; font-size: 14px; }
+.field label small { font-weight: 500; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 12px 14px; border-radius: var(--r);
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--line-2); font: inherit; outline: none;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue-2); box-shadow: 0 0 0 3px var(--blue-soft); }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--err); }
+.field .err { color: var(--err); font-size: 13px; font-weight: 600; }
+.field .hint { color: var(--muted); font-size: 13px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text-2); }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+.checks { display: flex; gap: 24px; flex-wrap: wrap; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- Alerts ---------- */
+.alert { padding: 14px 18px; border-radius: var(--r); margin-bottom: 20px; font-weight: 600; border: 1px solid; }
+.alert--ok { background: rgba(46, 197, 143, .1); border-color: rgba(46, 197, 143, .4); color: #8ff0c9; }
+.alert--error { background: rgba(255, 107, 107, .1); border-color: rgba(255, 107, 107, .4); color: #ffb3b3; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+tr:hover td { background: rgba(255, 255, 255, .015); }
+td .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* ---------- Badges ---------- */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, .06); color: var(--text-2); white-space: nowrap; }
+.badge--yangi { background: var(--blue-soft); color: #9cc3ff; }
+.badge--korib_chiqilmoqda { background: rgba(242, 184, 75, .14); color: var(--warn); }
+.badge--suhbat { background: rgba(155, 120, 255, .16); color: #c3b1ff; }
+.badge--qabul, .badge--on { background: rgba(46, 197, 143, .14); color: var(--ok); }
+.badge--rad, .badge--off { background: rgba(255, 107, 107, .12); color: var(--err); }
+
+/* ---------- Filters ---------- */
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.filters input, .filters select {
+  height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface-2);
+  border: 1px solid var(--line-2); color: var(--text); font: inherit;
+}
+
+/* ---------- Detail list ---------- */
+.dl { display: grid; grid-template-columns: 180px 1fr; gap: 10px 20px; margin: 0; }
+.dl dt { color: var(--muted); font-weight: 600; }
+.dl dd { margin: 0; }
+.letter { white-space: pre-wrap; background: var(--surface-2); border-radius: var(--r); padding: 16px; margin: 0; }
+
+/* ---------- Job summary on apply page ---------- */
+.job-sum { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+.job-sum__logo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font: 800 18px var(--f-display); color: #fff; flex: none; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+@media (max-width: 720px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .dl { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}

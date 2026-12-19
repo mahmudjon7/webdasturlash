@@ -28,6 +28,25 @@
   var icon = function (id) { return '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
   var norm = function (s) { return String(s || '').toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").trim(); };
 
+  /* HTML'ga qo'yishdan oldin matnni xavfsiz qilish: vakansiyalar endi bazadan
+     (admin panel orqali) keladi, shuning uchun ular HTML sifatida ishlamasligi kerak. */
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  };
+  var safeObj = function (o) {
+    var r = {};
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      r[k] = typeof v === 'string' ? esc(v) : (Array.isArray(v) ? v.map(esc) : v);
+    });
+    return r;
+  };
+
+  /* Backend (index.php) ulangan bo'lsa ISHTOP_API mavjud; GitHub Pages'da esa yo'q — demo rejim. */
+  var API = window.ISHTOP_API || null;
+
   var Store = {
     get: function (key, fallback) {
       try { var v = localStorage.getItem('ishtop:' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -169,7 +188,8 @@
   }
 
   function jobCard(j) {
-    var c = companyById[j.company];
+    j = safeObj(j);
+    var c = safeObj(companyById[j.company]);
     var isSaved = saved.indexOf(j.id) > -1;
     var verified = c.verified ? '<svg class="ico" aria-label="Tasdiqlangan"><use href="#i-shield"/></svg>' : '';
     var bookmark = '<button type="button" class="bookmark' + (isSaved ? ' is-saved' : '') + '" data-bookmark="' + j.id + '" aria-pressed="' + isSaved + '" aria-label="' + j.title + ' vakansiyasini saqlash">' + icon('i-bookmark') + '</button>';
@@ -420,7 +440,8 @@
   function openJob(id) {
     var j = jobById[id];
     if (!j) { return; }
-    var c = companyById[j.company];
+    j = safeObj(j);
+    var c = safeObj(companyById[j.company]);
     var det = D.catDetails[j.cat];
     var isApplied = applied.indexOf(j.id) > -1;
     var isSaved = saved.indexOf(j.id) > -1;
@@ -440,8 +461,12 @@
       '<div class="jd__sec"><h3>Talablar</h3>' + list(det.reqs) + '</div>' +
       '<div class="jd__sec"><h3>Ko\'nikmalar</h3><div class="job__skills">' + j.skills.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div></div>' +
       '<div class="jd__actions">' +
-        '<button type="button" class="btn btn--primary btn--lg js-apply' + (isApplied ? ' is-done' : '') + '" data-apply="' + j.id + '">' +
-          (isApplied ? icon('i-check') + 'Ariza yuborilgan' : 'Ariza yuborish ' + icon('i-send')) + '</button>' +
+        (API && j.dbId
+          // Backend bor: ariza server formasi orqali yuboriladi (ariza.php)
+          ? '<a class="btn btn--primary btn--lg" href="' + API.apply + '?id=' + encodeURIComponent(j.dbId) + '">Ariza yuborish ' + icon('i-send') + '</a>'
+          // Demo rejim (GitHub Pages): ariza faqat brauzerda belgilanadi
+          : '<button type="button" class="btn btn--primary btn--lg js-apply' + (isApplied ? ' is-done' : '') + '" data-apply="' + j.id + '">' +
+              (isApplied ? icon('i-check') + 'Ariza yuborilgan' : 'Ariza yuborish ' + icon('i-send')) + '</button>') +
         '<button type="button" class="bookmark' + (isSaved ? ' is-saved' : '') + '" style="width:56px;height:56px" data-bookmark="' + j.id + '" aria-pressed="' + isSaved + '" aria-label="Saqlash">' + icon('i-bookmark') + '</button>' +
       '</div>'
     );
@@ -452,7 +477,7 @@
     var id = $b.data('apply');
     if (applied.indexOf(id) > -1) { return; }
     $b.prop('disabled', true).text('Yuborilmoqda…');
-    // BACKEND INTEGRATION POINT: POST /api/jobs/{id}/apply (requires an authenticated session)
+    // Demo rejim. Backend ulanganda ariza ariza.php server formasi orqali yuboriladi.
     setTimeout(function () {
       applied.push(id);
       Store.set('applied', applied);
@@ -670,14 +695,39 @@
       $('#nlEmail').trigger('focus');
       return;
     }
-    // BACKEND INTEGRATION POINT: POST /api/newsletter {email}
     $f.find('button').prop('disabled', true);
-    setTimeout(function () {
-      $('#nlMsg').removeClass('is-error').addClass('is-ok').text('Rahmat! Obuna tasdiqlash xati ' + email + ' manziliga yuboriladi.');
+
+    if (!API) {
+      // Demo rejim (GitHub Pages): server yo'q
+      setTimeout(function () {
+        $('#nlMsg').removeClass('is-error').addClass('is-ok').text('Demo rejim: obuna faqat PHP server ulanganda saqlanadi.');
+        $('#nlEmail').val('');
+        $f.find('button').prop('disabled', false);
+      }, 500);
+      return;
+    }
+
+    // Haqiqiy so'rov: api/subscribe.php (server tekshiradi va MySQL'ga yozadi)
+    $.ajax({
+      url: API.subscribe,
+      method: 'POST',
+      dataType: 'json',
+      data: { email: email, _csrf: API.csrf }
+    }).done(function (res) {
+      $('#nlMsg').removeClass('is-error').addClass('is-ok').text(res.message);
       $('#nlEmail').val('');
+    }).fail(function (xhr) {
+      var msg = (xhr.responseJSON && xhr.responseJSON.message) || "Server bilan aloqa yo'q. Keyinroq urinib ko'ring.";
+      $f.addClass('has-error');
+      $('#nlMsg').removeClass('is-ok').addClass('is-error').text(msg);
+    }).always(function () {
       $f.find('button').prop('disabled', false);
-    }, 500);
+    });
   });
+  // JS'siz yuborilgan forma natijasi (index.php sessiyadan uzatadi)
+  if (API && API.newsletter) {
+    $('#nlMsg').addClass(API.newsletter.ok ? 'is-ok' : 'is-error').text(API.newsletter.message);
+  }
   $('#nlEmail').on('input', function () { $('#newsletter').removeClass('has-error'); $('#nlMsg').text('').removeClass('is-error is-ok'); });
 
   /* =================================================================
